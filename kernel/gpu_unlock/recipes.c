@@ -194,6 +194,13 @@ static const struct gu_reg_write ad102_plm[] = {
 	{ GU_FBPA_PLM_OFFSET,		0xffffffff, 0xffffff0f, true },
 	{ GU_WPR_PLM_OFFSET, 		0xffffffff },
 	{ GU_FEAT_PLM_OFFSET, 		0xffffffff },
+	/* Fork addition (not upstream): opens the RECONFIG_PLM gate so a
+	 * host-side OVR write (diag-unlock.py --ovr-race) can cancel a plain
+	 * RECONF TPC cut after the driver binds. Upstream AD10x never opens
+	 * this gate; see issue #391 for the equivalent done by binary-patching
+	 * the release payload instead of the write table. Best-effort: some
+	 * boards may not honor it, so it is optional like FBPA above. */
+	{ GU_RECONFIG_PLM_OFFSET,	0xffffffff, 0, true },
 };
 
 /* Only the masks needed by the GA10x compute recipe. */
